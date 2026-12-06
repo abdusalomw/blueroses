@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sehrli Moviy Atirgul</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-midnight">
+
+    <!-- Fon (BG) boshqaruv paneli -->
+    <nav class="theme-controls">
+        <button class="theme-btn active" data-theme="theme-midnight">Tungi Qasr</button>
+        <button class="theme-btn" data-theme="theme-royal">Qirollik Zali</button>
+        <button class="theme-btn" data-theme="theme-ivory">Yorug' Marmar</button>
+    </nav>
+
+    <!-- Orqa fon atmosferasi -->
+    <div class="background-layer">
+        <div class="window-arch"></div>
+        <div class="sunbeam beam-left"></div>
+        <div class="sunbeam beam-right"></div>
+        <div class="ambient-particles"></div>
+    </div>
+
+    <!-- Asosiy kompozitsiya -->
+    <main class="stage">
+        <div class="cloche-wrapper">
+            <!-- Shisha gumbaz tepasidagi billur tutqich -->
+            <div class="crystal-finial"></div>
+
+            <!-- Shisha gumbaz -->
+            <div class="glass-cloche">
+                <div class="glass-specular-main"></div>
+                <div class="glass-specular-thin"></div>
+                <div class="glass-inner-glow"></div>
+                
+                <!-- Atirgul va barglar animatsiyasi -->
+                <canvas id="sceneCanvas"></canvas>
+                
+                <div class="glass-bottom-edge"></div>
+            </div>
+
+            <!-- Oq marmar / chinni idish (alohida taglik) -->
+            <div class="porcelain-dish">
+                <div class="dish-top-surface">
+                    <div class="rose-light-reflection"></div>
+                </div>
+                <div class="dish-rim-band"></div>
+                <div class="dish-pedestal-base"></div>
+                <div class="table-contact-shadow"></div>
+            </div>
+        </div>
+
+        <!-- Taglik turgan stol yuzasi -->
+        <div class="table-surface"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

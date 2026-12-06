@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: background 0.9s ease;
+    position: relative;
+}
+
+/* --- FON (BG) MAVZULARI --- */
+
+/* 1. Tungi Qasr */
+body.theme-midnight {
+    background: radial-gradient(circle at 50% 38%, #102542 0%, #071120 55%, #02040a 100%);
+}
+
+/* 2. Qirollik Zali (Iliq oltin va ko'k kontrast) */
+body.theme-royal {
+    background: radial-gradient(circle at 50% 38%, #2c1e16 0%, #140d0a 58%, #050302 100%);
+}
+
+/* 3. Yorug' Marmar Zal */
+body.theme-ivory {
+    background: radial-gradient(circle at 50% 40%, #f1f5f9 0%, #cbd5e1 62%, #94a3b8 100%);
+}
+
+/* Fon tanlash tugmalari */
+.theme-controls {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    z-index: 50;
+}
+
+.theme-btn {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.theme-btn.active {
+    background: #0284c7;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(2, 132, 199, 0.65);
+}
+
+/* --- ORQA FON DEKORATSIYASI --- */
+.background-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Orqadagi xira qasr derazasi silueti */
+.window-arch {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 440px;
+    height: 75vh;
+    border-radius: 220px 220px 0 0;
+    background: linear-gradient(to bottom, rgba(148, 197, 255, 0.06), transparent 80%);
+    border: 1px solid rgba(186, 230, 253, 0.07);
+    box-shadow: inset 0 0 80px rgba(56, 189, 248, 0.05);
+}
+
+.sunbeam {
+    position: absolute;
+    top: -15%;
+    width: 260px;
+    height: 130%;
+    background: linear-gradient(to bottom, rgba(186, 230, 253, 0.09), transparent 78%);
+    filter: blur(30px);
+    transform-origin: top center;
+}
+
+.beam-left {
+    left: 28%;
+    transform: rotate(16deg);
+    animation: beamFloat 10s ease-in-out infinite alternate;
+}
+
+.beam-right {
+    right: 28%;
+    transform: rotate(-16deg);
+    animation: beamFloat 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes beamFloat {
+    from { opacity: 0.35; transform: rotate(13deg) scaleX(0.95); }
+    to { opacity: 0.75; transform: rotate(19deg) scaleX(1.1); }
+}
+
+/* Stol yuzasi */
+.table-surface {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22vh;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.35) 0%, rgba(2, 6, 23, 0.85) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 2;
+}
+
+body.theme-ivory .table-surface {
+    background: linear-gradient(to bottom, rgba(203, 213, 225, 0.6) 0%, rgba(148, 163, 184, 0.85) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* --- ASOSIY SAHNA --- */
+.stage {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cloche-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Shisha gumbaz tepasidagi dumaloq tutqich */
+.crystal-finial {
+    width: 34px;
+    height: 24px;
+    border-radius: 50% 50% 38% 38%;
+    margin-bottom: -3px;
+    background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(186, 230, 253, 0.25) 65%, rgba(2, 132, 199, 0.2));
+    border: 1.5px solid rgba(224, 242, 254, 0.75);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    z-index: 6;
+}
+
+/* Shisha gumbaz */
+.glass-cloche {
+    position: relative;
+    width: 320px;
+    height: 465px;
+    border-radius: 160px 160px 14px 14px;
+    background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(186, 230, 253, 0.05) 35%,
+        rgba(14, 165, 233, 0.03) 68%,
+        rgba(255, 255, 255, 0.2) 100%
+    );
+    border: 2px solid rgba(224, 242, 254, 0.6);
+    border-bottom: none;
+    box-shadow:
+        inset 0 0 40px rgba(14, 165, 233, 0.22),
+        inset 16px 0 28px rgba(255, 255, 255, 0.2),
+        inset -14px 0 24px rgba(2, 132, 199, 0.16),
+        0 0 60px rgba(14, 165, 233, 0.22);
+    z-index: 4;
+}
+
+.glass-specular-main {
+    position: absolute;
+    top: 48px;
+    left: 25px;
+    width: 15px;
+    height: 335px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.14) 60%, transparent);
+    transform: rotate(-3deg);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.glass-specular-thin {
+    position: absolute;
+    top: 72px;
+    right: 20px;
+    width: 6px;
+    height: 295px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), transparent);
+    transform: rotate(2deg);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.glass-bottom-edge {
+    position: absolute;
+    bottom: -6px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(224, 242, 254, 0.78);
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22), transparent 75%);
+    pointer-events: none;
+    z-index: 7;
+}
+
+#sceneCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 160px 160px 14px 14px;
+}
+
+/* --- OQ MARMAR / CHINNI IDISH (TAGLIK) --- */
+.porcelain-dish {
+    position: relative;
+    width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -12px;
+    z-index: 3;
+}
+
+/* Idishning ustki oq likopcha qismi */
+.dish-top-surface {
+    position: relative;
+    width: 368px;
+    height: 38px;
+    border-radius: 50%;
+    background: 
+        radial-gradient(ellipse at 35% 35%, rgba(255, 255, 255, 1) 0%, rgba(248, 250, 252, 0.95) 50%, rgba(203, 213, 225, 0.9) 88%, rgba(148, 163, 184, 1) 100%);
+    border: 2px solid #ffffff;
+    box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 1),
+        inset 0 -5px 14px rgba(100, 116, 139, 0.45),
+        0 8px 18px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    z-index: 4;
+}
+
+/* Oq idish ustiga tushayotgan moviy nur aksi */
+.rose-light-reflection {
+    position: absolute;
+    inset: 3px 30px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.36) 0%, rgba(2, 132, 199, 0.12) 55%, transparent 80%);
+    animation: glowBreathe 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreathe {
+    from { opacity: 0.65; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1.04); }
+}
+
+/* Oq idishning o'rta halqasi */
+.dish-rim-band {
+    width: 340px;
+    height: 22px;
+    margin-top: -18px;
+    background: linear-gradient(
+        90deg,
+        #94a3b8 0%,
+        #e2e8f0 18%,
+        #ffffff 50%,
+        #e2e8f0 82%,
+        #94a3b8 100%
+    );
+    border-bottom: 1.5px solid #cbd5e1;
+    border-radius: 0 0 24px 24px;
+    box-shadow: inset 0 -4px 8px rgba(71, 85, 105, 0.3);
+    z-index: 3;
+}
+
+/* Oq idishning tag oyog'i */
+.dish-pedestal-base {
+    width: 382px;
+    height: 24px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #64748b 0%,
+        #cbd5e1 20%,
+        #ffffff 50%,
+        #cbd5e1 80%,
+        #64748b 100%
+    );
+    border-top: 1px solid #ffffff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+/* Stol ustidagi yumshoq soya */
+.table-contact-shadow {
+    width: 440px;
+    height: 34px;
+    margin-top: -14px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+    z-index: 1;
+}
